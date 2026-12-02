@@ -189,35 +189,8 @@ footer{background:#e6ebf2;padding:14px;margin-bottom:20px;text-align:center;colo
 <meta name="twitter:description" content="Practise job interviews with an AI interviewer. Tailor questions to a job description, answer one question at a time, and get feedback on your interview answers.">
 
 
-<style id="digicareer-home-banner-style">.digicareer-home-banner{width:min(100% - 32px,1440px);margin:18px auto 22px;border-radius:18px;overflow:hidden;box-shadow:0 14px 34px rgba(16,47,85,.14)}.digicareer-home-banner img{display:block;width:100%;height:auto;max-height:390px;object-fit:cover}@media(max-width:640px){.digicareer-home-banner{width:calc(100% - 20px);margin:10px auto 14px;border-radius:12px}.digicareer-home-banner img{min-height:180px;object-fit:cover;object-position:left center}}</style>
-<style id="digicareer-slideshow-style">
- .digicareer-slideshow{position:relative;width:min(100% - 32px,1440px);margin:18px auto 22px;border-radius:18px;overflow:hidden;box-shadow:0 14px 34px rgba(16,47,85,.16);background:#25145c;isolation:isolate}
- .digicareer-slides{position:relative;aspect-ratio:20/7;min-height:210px}
- .digicareer-slide{position:absolute;inset:0;display:block;opacity:0;visibility:hidden;transition:opacity .65s ease;pointer-events:none}
- .digicareer-slide.is-active{opacity:1;visibility:visible;pointer-events:auto}
- .digicareer-slide img{display:block;width:100%;height:100%;object-fit:cover}
- .digicareer-arrow{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border:1px solid rgba(255,255,255,.6);border-radius:50%;background:rgba(8,20,38,.5);color:#fff;font-size:20px;cursor:pointer;z-index:2}
- .digicareer-prev{left:16px}.digicareer-next{right:16px}
- .digicareer-dots{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:3}
- .digicareer-dot{width:10px;height:10px;padding:0;border:1px solid #fff;border-radius:50%;background:rgba(255,255,255,.45);cursor:pointer}
- .digicareer-dot.is-active{width:25px;border-radius:8px;background:#fff}
- .digicareer-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
- @media(max-width:640px){.digicareer-slideshow{width:calc(100% - 20px);margin:10px auto 14px;border-radius:12px}.digicareer-slides{aspect-ratio:4/3;min-height:190px}.digicareer-slide img{object-fit:cover}.digicareer-arrow{width:34px;height:34px;font-size:16px}.digicareer-prev{left:8px}.digicareer-next{right:8px}}
- @media(prefers-reduced-motion:reduce){.digicareer-slide{transition:none}}
- </style>
 </head>
 <body>
-<!-- DigiCareer branded homepage banner -->
-<section class="digicareer-home-banner digicareer-slideshow" aria-label="DigiCareer featured services" aria-roledescription="carousel">
- <div class="digicareer-slides">
-  <a class="digicareer-slide is-active" href="#services" aria-label="Find Your Next Opportunity"><img src="assets/digicareer-slideshow-1.svg" alt="DigiCareer: Find Your Next Opportunity. Job discovery and practical career guidance" fetchpriority="high"><span class="digicareer-sr">Find Your Next Opportunity</span></a>
-  <a class="digicareer-slide" href="#services" aria-label="Prepare With Confidence"><img src="assets/digicareer-slideshow-2.svg" alt="DigiCareer: Prepare With Confidence. Build stronger answers with interview practice" loading="lazy"><span class="digicareer-sr">Prepare With Confidence</span></a>
-  <a class="digicareer-slide" href="#contact" aria-label="Grow Skills That Matter"><img src="assets/digicareer-slideshow-3.svg" alt="DigiCareer: Grow Skills That Matter. Learn workplace skills and move forward" loading="lazy"><span class="digicareer-sr">Grow Skills That Matter</span></a>
- </div>
- <button class="digicareer-arrow digicareer-prev" type="button" aria-label="Previous slide">&#10094;</button><button class="digicareer-arrow digicareer-next" type="button" aria-label="Next slide">&#10095;</button>
- <div class="digicareer-dots" aria-label="Choose slide"><button type="button" class="digicareer-dot is-active" aria-label="Show slide 1" aria-current="true"></button><button type="button" class="digicareer-dot" aria-label="Show slide 2" aria-current="false"></button><button type="button" class="digicareer-dot" aria-label="Show slide 3" aria-current="false"></button></div>
- <span class="digicareer-sr" aria-live="polite">Find Your Next Opportunity</span></section>
-
 <header><div class="head"><div class="brand">Digi<b>Career</b> <small>by DigiCafe</small></div><div class="nav"><span id="userLabel" class="small"></span><button id="logoutBtn" class="btn hidden" type="button">Sign out</button></div></div><div class="head hero"><div><h1>Your next career move starts here.</h1><p>Discover opportunities, understand your career direction and practise interviews — all in one place.</p></div></div></header>
 
 <div id="dc-diwali-popup" class="dc-welcome-overlay" role="dialog" aria-modal="true" aria-labelledby="dc-diwali-title">
@@ -617,7 +590,4 @@ $("logoutBtn").classList.add("hidden");
 
 <section aria-label="Browse the knowledge centre" style="max-width:980px;margin:12px auto 34px;padding:0 18px;font-family:system-ui,-apple-system,Segoe UI,sans-serif"><div style="text-align:center;padding:16px 12px"><a href="blogs.html" style="display:inline-block;border:1px solid #b9ccdc;border-radius:999px;padding:10px 17px;color:#174f7a;text-decoration:none;font-weight:800">Browse all articles &amp; guides →</a></div></section>
 
-<script id="digicareer-slideshow-script">
- (()=>{const root=document.querySelector('.digicareer-slideshow');if(!root)return;const slides=[...root.querySelectorAll('.digicareer-slide')],dots=[...root.querySelectorAll('.digicareer-dot')];let index=0,timer=null;const show=n=>{index=(n+slides.length)%slides.length;slides.forEach((el,i)=>el.classList.toggle('is-active',i===index));dots.forEach((el,i)=>{el.classList.toggle('is-active',i===index);el.setAttribute('aria-current',i===index?'true':'false')})};const stop=()=>{if(timer)clearInterval(timer);timer=null};const start=()=>{stop();if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(()=>show(index+1),5000)};root.querySelector('.digicareer-prev').addEventListener('click',()=>{show(index-1);start()});root.querySelector('.digicareer-next').addEventListener('click',()=>{show(index+1);start()});dots.forEach((d,i)=>d.addEventListener('click',()=>{show(i);start()}));root.addEventListener('mouseenter',stop);root.addEventListener('mouseleave',start);root.addEventListener('focusin',stop);root.addEventListener('focusout',start);let touchX=0;root.addEventListener('touchstart',e=>{touchX=e.changedTouches[0].clientX},{passive:true});root.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-touchX;if(Math.abs(dx)>45){show(index+(dx<0?1:-1));start()}},{passive:true});document.addEventListener('visibilitychange',()=>document.hidden?stop():start());start()})();
- </script>
 </body></html>
