@@ -176,6 +176,28 @@ footer{background:#e6ebf2;padding:14px;margin-bottom:20px;text-align:center;colo
  .dc-main-tabs{overflow-x:auto}
 }
 
+
+/* LinkedIn Premium plans and subscription assistance */
+.lp-hero{background:linear-gradient(125deg,#102a43,#174a7e 65%,#315eea);color:#fff;border:0}
+.lp-hero p{color:#dbe8ff;max-width:760px}
+.lp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.lp-plan{border:1px solid var(--line);border-radius:16px;padding:18px;background:#fff;display:flex;flex-direction:column;min-width:0}
+.lp-plan h3{font-size:1.08rem;margin:0 0 6px}
+.lp-plan .lp-audience{color:var(--muted);font-size:.88rem;min-height:42px}
+.lp-plan ul{padding-left:19px;margin:12px 0 18px;flex:1}
+.lp-plan li{margin:7px 0;font-size:.9rem}
+.lp-plan .btn{width:100%;text-align:center}
+.lp-plan.career{border-top:4px solid #2872c7}.lp-plan.business{border-top:4px solid #d68a17}.lp-plan.sales{border-top:4px solid #7546c8}
+.lp-pathways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.lp-path{padding:15px;border:1px solid var(--line);border-radius:13px;background:#f8faff}
+.lp-path h3{font-size:1rem;margin:0 0 7px}.lp-path p{font-size:.88rem;color:var(--muted);margin:0}
+.lp-notice{padding:14px;border:1px solid #f0d9a6;background:#fff9e9;color:#71531c;border-radius:12px;font-size:.9rem}
+.lp-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.lp-form-grid .full{grid-column:1/-1}
+.lp-badge{display:inline-block;border-radius:999px;background:#eef3ff;color:#2448c7;padding:5px 9px;font-size:.76rem;font-weight:800;margin-bottom:10px}
+@media(max-width:760px){.lp-grid,.lp-pathways{grid-template-columns:1fr}.lp-plan .lp-audience{min-height:0}}
+@media(max-width:640px){.lp-form-grid{grid-template-columns:1fr}.lp-form-grid .full{grid-column:auto}}
+
 </style>
 <link rel="canonical" href="https://digicareer.onrender.com/">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -245,7 +267,7 @@ footer{background:#e6ebf2;padding:14px;margin-bottom:20px;text-align:center;colo
 
 <div id="globalMessage" class="alert hidden" role="status"></div>
 <!-- Public DigiCareer: sign-in is not required for career search. -->
-<div class="dc-tabs-shell"><nav class="dc-main-tabs" role="tablist" aria-label="DigiCareer sections"><button class="btn active" type="button" role="tab" aria-selected="true" data-tab="jobs">Find Jobs</button><button class="btn" type="button" role="tab" aria-selected="false" data-tab="career">Career Navigator</button><button class="btn" type="button" role="tab" aria-selected="false" data-tab="interview">AI Interview</button><a class="btn" href="blogs.html" style="text-decoration:none;display:inline-flex;align-items:center" aria-label="Open DigiCareer blog and guides">Blogs &amp; Guides</a></nav><button class="btn dc-help-button" id="dcHelpOpen" type="button">How to use DigiCareer</button></div>
+<div class="dc-tabs-shell"><nav class="dc-main-tabs" role="tablist" aria-label="DigiCareer sections"><button class="btn active" type="button" role="tab" aria-selected="true" data-tab="jobs">Find Jobs</button><button class="btn" type="button" role="tab" aria-selected="false" data-tab="career">Career Navigator</button><button class="btn" type="button" role="tab" aria-selected="false" data-tab="interview">AI Interview</button><button class="btn" type="button" role="tab" aria-selected="false" data-tab="linkedin-premium">LinkedIn Premium</button><a class="btn" href="blogs.html" style="text-decoration:none;display:inline-flex;align-items:center" aria-label="Open DigiCareer blog and guides">Blogs &amp; Guides</a></nav><button class="btn dc-help-button" id="dcHelpOpen" type="button">How to use DigiCareer</button></div>
 <div class="dc-tab-panel active" data-tab-panel="jobs">
 
 <section class="card" aria-labelledby="careerDeskTitle">
@@ -329,6 +351,75 @@ footer{background:#e6ebf2;padding:14px;margin-bottom:20px;text-align:center;colo
   <p class="small muted">AI feedback is practice guidance, not a hiring decision. Do not enter confidential employer, customer, or financial information.</p></div>
   <div class="card"><h2>Previous practice sessions</h2><p class="muted small">Your saved interview results appear here.</p><div id="historyList"><p class="muted">Loading history…</p></div></div>
 </div>
+
+  <div class="dc-tab-panel" data-tab-panel="linkedin-premium">
+    <section class="card lp-hero">
+      <div class="dc-section-kicker" style="color:#c5d8ff">DigiCareer Career Services</div>
+      <h2 style="font-size:clamp(1.7rem,4vw,2.35rem);color:#fff">Choose the LinkedIn plan that supports your next move.</h2>
+      <p>Compare Career, Business and Sales Navigator options. DigiCareer helps you understand the plans, check current offers and choose a safe purchase route.</p>
+      <div class="actions"><a class="btn" style="background:#fff;color:#173d71;border-color:#fff;text-decoration:none" href="https://www.linkedin.com/premium/" target="_blank" rel="noopener noreferrer">View plans on LinkedIn</a><a class="btn" style="background:transparent;color:#fff;border-color:#b9d0ff;text-decoration:none" href="#lp-enquiry">Request assistance</a></div>
+    </section>
+
+    <section class="card">
+      <div class="dc-section-kicker">Compare plans</div>
+      <h2>LinkedIn Premium options</h2>
+      <p class="muted small">Feature availability, names, trial eligibility and prices can vary by country, account and promotion. Confirm the current details on LinkedIn before paying. DigiCareer does not set LinkedIn's prices.</p>
+      <div class="lp-grid">
+        <article class="lp-plan career">
+          <span class="lp-badge">For individual career growth</span>
+          <h3>Career Premium</h3><p class="lp-audience">For job seekers, professionals and people preparing for their next role.</p>
+          <ul><li>See more insights about who viewed your profile</li><li>Applicant and job-search insights where available</li><li>InMail credits, subject to plan limits</li><li>LinkedIn Learning access where included</li><li>Career and profile insights</li></ul>
+          <a class="btn primary" href="https://www.linkedin.com/premium/products/" target="_blank" rel="noopener noreferrer">Check current plan</a>
+        </article>
+        <article class="lp-plan business">
+          <span class="lp-badge">For business networking</span>
+          <h3>Business Premium</h3><p class="lp-audience">For founders, consultants, business owners and professionals building networks.</p>
+          <ul><li>Business and profile insights</li><li>Expanded people and company discovery features</li><li>InMail credits, subject to plan limits</li><li>Business-focused search and networking tools</li><li>Learning and productivity benefits where included</li></ul>
+          <a class="btn primary" href="https://www.linkedin.com/premium/products/" target="_blank" rel="noopener noreferrer">Check current plan</a>
+        </article>
+        <article class="lp-plan sales">
+          <span class="lp-badge">For sales and lead generation</span>
+          <h3>Sales Navigator</h3><p class="lp-audience">For sales professionals, business development teams and B2B prospecting.</p>
+          <ul><li>Advanced lead and account search</li><li>Lead recommendations and alerts</li><li>Saved leads and accounts</li><li>Relationship and account insights</li><li>Team features depending on subscription tier</li></ul>
+          <a class="btn primary" href="https://business.linkedin.com/sales-solutions/sales-navigator" target="_blank" rel="noopener noreferrer">Check current plan</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="dc-section-kicker">How DigiCareer can help</div>
+      <h2>Three service routes</h2>
+      <p class="muted small">We can support all three routes, but each has separate eligibility and compliance requirements. No reseller or affiliate status is claimed unless it has been formally approved.</p>
+      <div class="lp-pathways">
+        <article class="lp-path"><h3>1. Authorized reseller</h3><p>Where DigiCareer has a valid written reseller/distribution agreement, eligible subscriptions can be offered under that agreement. This route remains inactive until authorization is verified.</p></article>
+        <article class="lp-path"><h3>2. Affiliate referral</h3><p>Where an official LinkedIn affiliate programme and DigiCareer approval are available, customers can follow tracked referral links. This route remains inactive until programme terms and approval are confirmed.</p></article>
+        <article class="lp-path"><h3>3. Purchase assistance</h3><p>Available as a guidance service: customers review and pay LinkedIn directly through LinkedIn's official checkout. DigiCareer never asks for passwords, OTPs or card details.</p></article>
+      </div>
+    </section>
+
+    <section class="card" id="lp-enquiry">
+      <div class="dc-section-kicker">Plan enquiry</div>
+      <h2>Get help choosing a plan</h2>
+      <p class="muted small">Share the plan you are considering and the service route you need. This opens a WhatsApp enquiry with the details you enter. Do not share passwords, OTPs or payment-card information.</p>
+      <form id="lpEnquiryForm">
+        <div class="lp-form-grid">
+          <div class="field"><label for="lpName">Your name</label><input id="lpName" maxlength="80" required placeholder="Enter your name"></div>
+          <div class="field"><label for="lpEmail">Email address (optional)</label><input id="lpEmail" type="email" maxlength="120" placeholder="you@example.com"></div>
+          <div class="field"><label for="lpPlan">Plan of interest</label><select id="lpPlan" required><option value="">Select a plan</option><option>Career Premium</option><option>Business Premium</option><option>Sales Navigator</option><option>Need help comparing plans</option></select></div>
+          <div class="field"><label for="lpDuration">Preferred duration</label><select id="lpDuration"><option>Not sure yet</option><option>1 month</option><option>3 months, if offered</option><option>6 months, if offered</option><option>12 months, if offered</option></select></div>
+          <div class="field full"><label for="lpRoute">How would you like DigiCareer to help?</label><select id="lpRoute" required><option value="Purchase assistance (pay LinkedIn directly)">Purchase assistance (pay LinkedIn directly)</option><option value="Authorized reseller enquiry (subject to verified authorization)">Authorized reseller enquiry (subject to verified authorization)</option><option value="Affiliate referral enquiry (subject to programme approval)">Affiliate referral enquiry (subject to programme approval)</option><option value="Compare all available purchase routes">Compare all available purchase routes</option></select></div>
+          <div class="field full"><label for="lpNotes">Questions or requirements (optional)</label><textarea id="lpNotes" maxlength="800" rows="3" placeholder="Tell us what you want to use LinkedIn Premium for."></textarea></div>
+        </div>
+        <div class="actions"><button class="btn primary" type="submit">Send enquiry on WhatsApp</button><a class="btn" href="https://www.linkedin.com/premium/" target="_blank" rel="noopener noreferrer">Buy directly from LinkedIn</a></div>
+        <p id="lpFormStatus" class="small muted" role="status"></p>
+      </form>
+    </section>
+    <section class="card">
+      <h2>Important information</h2>
+      <div class="lp-notice">DigiCareer is an independent career-services portal and is not affiliated with, endorsed by or operated by LinkedIn. LinkedIn owns and controls its subscriptions, prices, eligibility, billing and account access. Any reseller or affiliate service will be offered only after the required written authorization or programme approval is in place. Never share your LinkedIn password, login code or payment details with anyone.</div>
+    </section>
+  </div>
+
 </section>
 <section id="interviewView" class="card hidden">
   <div class="interview-top"><div><span id="rolePill" class="pill"></span><span id="typePill" class="pill"></span></div><div id="questionCount" class="small muted">Question 1</div></div>
@@ -589,5 +680,23 @@ $("logoutBtn").classList.add("hidden");
 <section aria-label="Today's update" style="max-width:980px;margin:18px auto 28px;padding:0 18px;font-family:system-ui,-apple-system,Segoe UI,sans-serif"><div style="background:#f1f7fb;border:1px solid #cbdde9;border-radius:14px;padding:18px 20px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div style="min-width:220px;flex:1"><div style="font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#27618f;margin-bottom:5px">Today's Update · 10 December 2026</div><h2 style="font-size:19px;line-height:1.3;margin:0 0 5px;color:#163a59">How to Tailor an Accounting Resume to a Job Description</h2><p style="margin:0;color:#536b80;font-size:14px">A practical method for matching your accounting experience to a job description without keyword stuffing or exaggerating achievements.</p></div><a href="blog-tailor-accounting-resume-job-description-2026-12-10.html" style="display:inline-block;padding:10px 15px;border-radius:9px;background:#145b91;color:#fff;text-decoration:none;font-weight:800;white-space:nowrap">Read article →</a></div></section>
 
 <section aria-label="Browse the knowledge centre" style="max-width:980px;margin:12px auto 34px;padding:0 18px;font-family:system-ui,-apple-system,Segoe UI,sans-serif"><div style="text-align:center;padding:16px 12px"><a href="blogs.html" style="display:inline-block;border:1px solid #b9ccdc;border-radius:999px;padding:10px 17px;color:#174f7a;text-decoration:none;font-weight:800">Browse all articles &amp; guides →</a></div></section>
+
+
+<script id="digicareer-linkedin-enquiry">
+(() => {
+  "use strict";
+  const form=document.getElementById("lpEnquiryForm");
+  if(!form)return;
+  form.addEventListener("submit",event=>{
+    event.preventDefault();
+    const get=id=>document.getElementById(id).value.trim();
+    const name=get("lpName"),email=get("lpEmail"),plan=get("lpPlan"),duration=get("lpDuration"),route=get("lpRoute"),notes=get("lpNotes");
+    const lines=["Hello DigiCareer, I would like information about LinkedIn Premium.","Name: "+name,"Email: "+(email||"Not provided"),"Plan: "+plan,"Preferred duration: "+duration,"Service route: "+route,"Requirements: "+(notes||"Not specified"),"Please share current official pricing and the safe next steps."];
+    const url="https://wa.me/918539979271?text="+encodeURIComponent(lines.join("\n"));
+    document.getElementById("lpFormStatus").textContent="Opening WhatsApp with your enquiry. Please review the message before sending.";
+    window.open(url,"_blank","noopener,noreferrer");
+  });
+})();
+</script>
 
 </body></html>
