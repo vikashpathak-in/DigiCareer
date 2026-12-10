@@ -267,7 +267,7 @@ footer{background:#e6ebf2;padding:14px;margin-bottom:20px;text-align:center;colo
 
 <div id="globalMessage" class="alert hidden" role="status"></div>
 <!-- Public DigiCareer: sign-in is not required for career search. -->
-<div class="dc-tabs-shell"><nav class="dc-main-tabs" role="tablist" aria-label="DigiCareer sections"><button class="btn active" type="button" role="tab" aria-selected="true" data-tab="jobs">Find Jobs</button><button class="btn" type="button" role="tab" aria-selected="false" data-tab="career">Career Navigator</button><button class="btn" type="button" role="tab" aria-selected="false" data-tab="interview">AI Interview</button><button class="btn" type="button" role="tab" aria-selected="false" data-tab="linkedin-premium">LinkedIn Premium</button><a class="btn" href="blogs.html" style="text-decoration:none;display:inline-flex;align-items:center" aria-label="Open DigiCareer blog and guides">Blogs &amp; Guides</a></nav><button class="btn dc-help-button" id="dcHelpOpen" type="button">How to use DigiCareer</button></div>
+<div class="dc-tabs-shell"><nav class="dc-main-tabs" role="tablist" aria-label="DigiCareer sections"><button class="btn active" type="button" role="tab" aria-selected="true" data-tab="jobs">Find Jobs</button><button class="btn" type="button" role="tab" aria-selected="false" data-tab="career">Career Navigator</button><button class="btn" type="button" role="tab" aria-selected="false" data-tab="interview">AI Interview</button><button class="btn" type="button" role="tab" aria-selected="false" data-tab="linkedin-premium">LinkedIn Premium</button><button class="btn" type="button" role="tab" aria-selected="false" data-tab="premium-crm">Premium CRM</button><a class="btn" href="blogs.html" style="text-decoration:none;display:inline-flex;align-items:center" aria-label="Open DigiCareer blog and guides">Blogs &amp; Guides</a></nav><button class="btn dc-help-button" id="dcHelpOpen" type="button">How to use DigiCareer</button></div>
 <div class="dc-tab-panel active" data-tab-panel="jobs">
 
 <section class="card" aria-labelledby="careerDeskTitle">
@@ -421,6 +421,59 @@ footer{background:#e6ebf2;padding:14px;margin-bottom:20px;text-align:center;colo
   </div>
 
 </section>
+
+<div class="dc-tab-panel" data-tab-panel="premium-crm">
+<section class="card">
+<div class="dc-section-kicker">DigiCareer · Admin only</div><h2>LinkedIn Premium CRM Dashboard</h2>
+<p class="muted small">Connect your Google Apps Script Web App URL and admin secret. These settings stay in this browser only. Do not share this browser profile with customers.</p>
+<div class="grid">
+<div class="field full"><label for="crmEndpoint">Apps Script Web App URL</label><input id="crmEndpoint" type="url" placeholder="https://script.google.com/macros/s/.../exec"></div>
+<div class="field full"><label for="crmKey">Admin secret</label><input id="crmKey" type="password" autocomplete="off" placeholder="Enter the secret configured in Apps Script"></div>
+</div>
+<div class="actions"><button class="btn primary" id="crmSave" type="button">Save settings in this browser</button><button class="btn" id="crmLoad" type="button">Load dashboard</button></div>
+<p id="crmStatus" class="small muted" role="status"></p>
+</section>
+<section class="card">
+<h2>Business overview</h2><div class="grid" id="crmMetrics">
+<div class="feedback-card"><b>Total leads</b><div id="crmLeadsCount">—</div></div>
+<div class="feedback-card"><b>Customers</b><div id="crmCustomersCount">—</div></div>
+<div class="feedback-card"><b>Orders</b><div id="crmOrdersCount">—</div></div>
+<div class="feedback-card"><b>Approved / paid commission</b><div id="crmRevenue">—</div></div>
+</div>
+</section>
+<section class="card"><h2>Lead management</h2><p class="muted small">Update a lead status and schedule a follow-up. Enquiries submitted through the Premium page will appear here after Sheets integration is configured.</p>
+<div class="field"><label for="crmLeadId">Lead ID</label><input id="crmLeadId" placeholder="DCL-XXXXXXXX"></div>
+<div class="grid" style="margin-top:10px">
+<div class="field"><label for="crmLeadStatus">Lead status</label><select id="crmLeadStatus"><option>New</option><option>Contacted</option><option>Qualified</option><option>Converted</option><option>Closed</option></select></div>
+<div class="field"><label for="crmFollowUp">Follow-up date</label><input id="crmFollowUp" type="date"></div>
+</div><div class="actions"><button class="btn primary" id="crmUpdateLead" type="button">Update lead</button></div>
+</section>
+<section class="card"><h2>Order tracking</h2>
+<div class="grid">
+<div class="field"><label for="crmOrderLead">Lead ID</label><input id="crmOrderLead" placeholder="DCL-XXXXXXXX"></div>
+<div class="field"><label for="crmOrderCustomer">Customer ID (optional)</label><input id="crmOrderCustomer"></div>
+<div class="field"><label for="crmOrderPlan">Plan</label><select id="crmOrderPlan"><option>Career Premium</option><option>Business Premium</option><option>Sales Navigator</option></select></div>
+<div class="field"><label for="crmOrderDuration">Duration</label><select id="crmOrderDuration"><option>1 month</option><option>3 months</option><option>6 months</option><option>12 months</option></select></div>
+<div class="field"><label for="crmOrderStatus">Status</label><select id="crmOrderStatus"><option>Enquiry</option><option>Link shared</option><option>Clicked</option><option>Conversion pending</option><option>Converted</option><option>Cancelled</option></select></div>
+<div class="field"><label for="crmClickRef">Affiliate click / conversion reference</label><input id="crmClickRef"></div>
+<div class="field full"><label for="crmCheckout">Approved affiliate / checkout URL</label><input id="crmCheckout" type="url" placeholder="Paste only a tracking URL issued by the approved programme"></div>
+<div class="field"><label for="crmCommission">Expected commission (INR)</label><input id="crmCommission" type="number" min="0" step="0.01" value="0"></div>
+<div class="field"><label for="crmOrderNotes">Notes</label><input id="crmOrderNotes"></div>
+</div><div class="actions"><button class="btn primary" id="crmAddOrder" type="button">Create order record</button></div>
+</section>
+<section class="card"><h2>Affiliate revenue</h2>
+<div class="grid">
+<div class="field"><label for="crmRevenueOrder">Order ID</label><input id="crmRevenueOrder"></div>
+<div class="field"><label for="crmNetwork">Affiliate network</label><input id="crmNetwork" placeholder="Approved programme/network"></div>
+<div class="field"><label for="crmProgramme">Programme</label><input id="crmProgramme" placeholder="Programme name"></div>
+<div class="field"><label for="crmRevenueRef">Conversion reference</label><input id="crmRevenueRef"></div>
+<div class="field"><label for="crmRevenueAmount">Commission amount</label><input id="crmRevenueAmount" type="number" min="0" step="0.01"></div>
+<div class="field"><label for="crmRevenueStatus">Status</label><select id="crmRevenueStatus"><option>Pending</option><option>Approved</option><option>Paid</option><option>Rejected</option></select></div>
+</div><div class="actions"><button class="btn primary" id="crmAddRevenue" type="button">Record commission</button></div>
+</section>
+<section class="card"><h2>Recent records</h2><div id="crmTables" class="small muted">Connect Google Sheets and load the dashboard to see records.</div></section>
+</div>
+
 <section id="interviewView" class="card hidden">
   <div class="interview-top"><div><span id="rolePill" class="pill"></span><span id="typePill" class="pill"></span></div><div id="questionCount" class="small muted">Question 1</div></div>
   <div class="bar"><div id="interviewProgress"></div></div>
@@ -696,6 +749,51 @@ $("logoutBtn").classList.add("hidden");
     document.getElementById("lpFormStatus").textContent="Opening WhatsApp with your enquiry. Please review the message before sending.";
     window.open(url,"_blank","noopener,noreferrer");
   });
+})();
+</script>
+
+
+<script id="digicareer-premium-crm">
+(() => {
+"use strict";
+const $=id=>document.getElementById(id);
+const endpointKey="dc_premium_sheets_endpoint",secretKey="dc_premium_admin_secret";
+const endpoint=()=>($("crmEndpoint").value||"").trim();
+const secret=()=>($("crmKey").value||"").trim();
+const status=t=>{$("crmStatus").textContent=t;};
+try{$("crmEndpoint").value=localStorage.getItem(endpointKey)||"";$("crmKey").value=sessionStorage.getItem(secretKey)||"";}catch(e){}
+$("crmSave").addEventListener("click",()=>{try{localStorage.setItem(endpointKey,endpoint());sessionStorage.setItem(secretKey,secret());status("Settings saved in this browser. Admin secret will be cleared when this browser session ends.");}catch(e){status("Could not save browser settings.");}});
+async function call(action,data={}) {
+ const url=endpoint(); if(!url)throw new Error("Enter your Apps Script Web App URL first.");
+ if(!secret())throw new Error("Enter your admin secret.");
+ const r=await fetch(url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"admin",admin_key:secret(),admin_action:action,...data})});
+ const j=await r.json();if(!r.ok||j.ok===false)throw new Error(j.error||"Apps Script request failed.");return j;
+}
+function table(title,headers,rows){
+ const wrap=document.createElement("div");wrap.style.overflowX="auto";
+ const h=document.createElement("h3");h.textContent=title;wrap.append(h);
+ const t=document.createElement("table");t.style.width="100%";t.style.borderCollapse="collapse";
+ const tr=document.createElement("tr");headers.forEach(x=>{const th=document.createElement("th");th.textContent=x;th.style.textAlign="left";th.style.padding="8px";tr.append(th)});t.append(tr);
+ rows.slice(-12).reverse().forEach(row=>{const rr=document.createElement("tr");row.forEach(v=>{const td=document.createElement("td");td.textContent=String(v??"");td.style.padding="8px";td.style.borderTop="1px solid #e2e8f0";rr.append(td)});t.append(rr)});
+ wrap.append(t);return wrap;
+}
+async function load(){
+ status("Loading Google Sheets data…");
+ const url=endpoint();if(!url||!secret())throw new Error("Enter the Apps Script URL and admin secret.");
+ const u=new URL(url);u.searchParams.set("action","admin");u.searchParams.set("admin_key",secret());
+ const r=await fetch(u.toString());const d=await r.json();if(!r.ok||d.ok===false)throw new Error(d.error||"Could not load dashboard.");
+ $("crmLeadsCount").textContent=d.summary.leads;$("crmCustomersCount").textContent=d.summary.customers;$("crmOrdersCount").textContent=d.summary.orders;
+ $("crmRevenue").textContent="₹"+Number(d.summary.confirmedRevenue||0).toLocaleString("en-IN",{maximumFractionDigits:2});
+ const root=$("crmTables");root.replaceChildren();
+ root.append(table("Leads",["ID","Date","Name","Email","Plan","Status"],(d.leads||[]).map(x=>[x[0],x[1],x[2],x[3],x[4],x[8]])));
+ root.append(table("Orders",["Order ID","Lead ID","Plan","Date","Status","Expected commission"],(d.orders||[]).map(x=>[x[0],x[1],x[3],x[5],x[6],x[9]])));
+ root.append(table("Affiliate revenue",["Revenue ID","Order ID","Network","Amount","Currency","Status"],(d.revenue||[]).map(x=>[x[0],x[1],x[3],x[6],x[7],x[8]])));
+ status("Dashboard updated from Google Sheets.");
+}
+$("crmLoad").addEventListener("click",()=>load().catch(e=>status(e.message)));
+$("crmUpdateLead").addEventListener("click",()=>call("update_lead",{lead_id:$("crmLeadId").value,status:$("crmLeadStatus").value,follow_up:$("crmFollowUp").value,last_contacted:true}).then(()=>{status("Lead updated.");return load()}).catch(e=>status(e.message)));
+$("crmAddOrder").addEventListener("click",()=>call("add_order",{lead_id:$("crmOrderLead").value,customer_id:$("crmOrderCustomer").value,plan:$("crmOrderPlan").value,duration:$("crmOrderDuration").value,status:$("crmOrderStatus").value,click_ref:$("crmClickRef").value,checkout_url:$("crmCheckout").value,commission:$("crmCommission").value,notes:$("crmOrderNotes").value}).then(x=>{status("Order recorded: "+x.order_id);return load()}).catch(e=>status(e.message)));
+$("crmAddRevenue").addEventListener("click",()=>call("add_revenue",{order_id:$("crmRevenueOrder").value,network:$("crmNetwork").value,programme:$("crmProgramme").value,ref:$("crmRevenueRef").value,amount:$("crmRevenueAmount").value,status:$("crmRevenueStatus").value}).then(x=>{status("Revenue recorded: "+x.revenue_id);return load()}).catch(e=>status(e.message)));
 })();
 </script>
 
