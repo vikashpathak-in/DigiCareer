@@ -49,6 +49,7 @@ function createLead_(b) {
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error('Enter a valid email.');
   const sh=sheet_('Leads'), id='DCL-'+Utilities.getUuid().slice(0,8).toUpperCase();
   sh.appendRow([id,new Date(),name,email,plan,clean_(b.duration,40),clean_(b.route,120),clean_(b.notes,800),'New','DigiCareer website','','','']);
+  try { MailApp.sendEmail('digicafe.admin@gmail.com','New DigiCareer LinkedIn Premium enquiry: '+id,'Lead: '+id+'\\nName: '+name+'\\nEmail: '+email+'\\nPlan: '+plan+'\\nDuration: '+clean_(b.duration,40)+'\\nPlease review the Leads tab in your CRM Sheet.'); } catch (mailErr) { console.log('Notification email failed: '+mailErr); }
   return {ok:true,lead_id:id,message:'Enquiry recorded'};
 }
 function adminAction_(b) {
@@ -61,6 +62,11 @@ function adminAction_(b) {
       if(b.customer_id!==undefined) sh.getRange(i+1,11).setValue(clean_(b.customer_id,60));
       if(b.follow_up!==undefined) sh.getRange(i+1,12).setValue(clean_(b.follow_up,30));
       if(b.last_contacted) sh.getRange(i+1,13).setValue(new Date());
+      if(String(b.status||'')==='Converted' && !String(rows[i][10]||'')) {
+        const customerId='DCC-'+Utilities.getUuid().slice(0,8).toUpperCase();
+        sheet_('Customers').appendRow([customerId,new Date(),rows[i][2],rows[i][3],'','Created from converted lead '+id]);
+        sh.getRange(i+1,11).setValue(customerId);
+      }
       return {ok:true};
     }
     throw new Error('Lead not found');
