@@ -720,7 +720,7 @@ $("logoutBtn").classList.add("hidden");
  document.getElementById("dcGuideStart").addEventListener("click",close);
  guide.addEventListener("click",e=>{if(e.target===guide)close()});
  let saved="jobs";try{saved=localStorage.getItem("digicareer_active_tab")||"jobs"}catch(e){}
- activate(["jobs","career","interview"].includes(saved)?saved:"jobs");
+ activate(["jobs","career","interview","linkedin-premium","premium-crm"].includes(saved)?saved:"jobs");
  let seen=false;try{seen=localStorage.getItem("digicareer_guide_seen")==="1"}catch(e){}
  if(!seen)setTimeout(()=>guide.classList.add("open"),650);
  document.getElementById("dcExplorePractice")?.addEventListener("click",()=>activate("interview"));
