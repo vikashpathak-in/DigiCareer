@@ -213,6 +213,61 @@ footer{background:#e6ebf2;padding:14px;margin-bottom:20px;text-align:center;colo
 
 </head>
 <body>
+<!-- New Year 2027 countdown and site-specific greeting -->
+<style>
+#ny27-countdown{position:relative;z-index:10000;display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 14px;background:#244a83;color:#fff;font:600 14px/1.4 system-ui,sans-serif;text-align:center}
+#ny27-countdown strong{font-weight:850;letter-spacing:.02em}
+#ny27-countdown .ny27-clock{font-variant-numeric:tabular-nums;white-space:nowrap}
+#ny27-overlay{position:fixed;inset:0;z-index:10001;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(10,18,28,.68)}
+#ny27-overlay.ny27-open{display:flex}
+#ny27-card{position:relative;width:min(480px,100%);padding:30px 24px;border-radius:22px;background:#fff;color:#182536;text-align:center;box-shadow:0 22px 70px rgba(0,0,0,.28);font-family:system-ui,sans-serif}
+#ny27-card .ny27-kicker{margin:0 0 8px;color:#244a83;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+#ny27-card h2{margin:0 0 10px;font-size:clamp(30px,7vw,42px);line-height:1.1}
+#ny27-card p{margin:0 auto 18px;max-width:390px;line-height:1.65;color:#465365}
+#ny27-card .ny27-tag{font-weight:700;color:#244a83}
+#ny27-close{border:0;border-radius:999px;padding:11px 22px;background:#244a83;color:#fff;font-weight:750;cursor:pointer}
+@media(prefers-reduced-motion:no-preference){#ny27-card{animation:ny27-pop .35s ease-out}@keyframes ny27-pop{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}}
+</style>
+<div id="ny27-countdown" role="status" aria-live="polite">
+ <strong>🎉 Happy New Year 2027</strong>
+ <span id="ny27-message">New Year countdown</span>
+ <span class="ny27-clock" id="ny27-clock">Loading…</span>
+</div>
+<div id="ny27-overlay" role="dialog" aria-modal="true" aria-labelledby="ny27-title">
+ <div id="ny27-card">
+  <p class="ny27-kicker">DigiCareer wishes you</p>
+  <h2 id="ny27-title">Happy New Year 2027! 🎉</h2>
+  <p class="ny27-tag">New year. New skills. New career opportunities.</p>
+  <p>May 2027 bring meaningful opportunities, stronger skills and progress towards the career you want.</p>
+  <button id="ny27-close" type="button">Thank you</button>
+ </div>
+</div>
+<script>
+(function(){
+ const target=Date.parse('2027-01-01T00:00:00+05:30');
+ const popupStart=Date.parse('2027-01-01T08:00:00+05:30');
+ const popupEnd=Date.parse('2027-01-02T00:00:00+05:30');
+ const clock=document.getElementById('ny27-clock'),message=document.getElementById('ny27-message'),overlay=document.getElementById('ny27-overlay'),close=document.getElementById('ny27-close');
+ if(!clock||!message||!overlay||!close)return;
+ const storageKey='ny27_popup_seen_digicareer_20270101';
+ function tick(){
+  const now=Date.now(),diff=target-now;
+  if(diff>0){
+   const d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000),sec=Math.floor(diff%60000/1000);
+   message.textContent='The new year begins in';
+   clock.textContent=d+'d '+String(h).padStart(2,'0')+'h '+String(m).padStart(2,'0')+'m '+String(sec).padStart(2,'0')+'s';
+  }else{message.textContent='Wishing you a bright and successful year!';clock.textContent='2027 is here ✨';}
+  if(now>=popupStart&&now<popupEnd){let seen=false;try{seen=localStorage.getItem(storageKey)==='1'}catch(e){}if(!seen)overlay.classList.add('ny27-open');}
+ }
+ function dismiss(){overlay.classList.remove('ny27-open');try{localStorage.setItem(storageKey,'1')}catch(e){}}
+ close.addEventListener('click',dismiss);
+ overlay.addEventListener('click',e=>{if(e.target===overlay)dismiss()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('ny27-open'))dismiss()});
+ tick();setInterval(tick,1000);
+})();
+</script>
+
+
 <header><div class="head"><div class="brand">Digi<b>Career</b> <small>by DigiCafe</small></div><div class="nav"><span id="userLabel" class="small"></span><button id="logoutBtn" class="btn hidden" type="button">Sign out</button></div></div><div class="head hero"><div><h1>Your next career move starts here.</h1><p>Discover opportunities, understand your career direction and practise interviews — all in one place.</p></div></div></header>
 
 <div id="dc-diwali-popup" class="dc-welcome-overlay" role="dialog" aria-modal="true" aria-labelledby="dc-diwali-title">
@@ -357,58 +412,4 @@ $("crmAddRevenue").addEventListener("click",()=>call("add_revenue",{order_id:$("
 <section aria-label="Latest practical guide" style="max-width:1000px;margin:24px auto;padding:18px 22px;border:1px solid #d7e2ec;border-radius:14px;background:#fff;color:#203040"><p style="font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin:0 0 6px;color:#35617e">Latest article · 18 December 2026 · Job Search</p><h2 style="font-size:1.35rem;line-height:1.3;margin:0 0 8px">Track Accounting Job Applications Without Losing Follow-Ups: A Simple Weekly System</h2><p style="margin:0 0 12px">Keep application dates, recruiter contact and next actions in one tracker.</p><a style="font-weight:700;color:#155da0" href="./accounting-job-application-follow-up-tracker-2026-12-18.html">Read the practical guide →</a><p style="margin:10px 0 0;font-size:.9rem;color:#526578">Editorial promise: practical, accurate guidance with clear steps and honest limitations.</p></section>
 <section aria-label="Latest practical article" style="max-width:1000px;margin:24px auto;padding:18px 22px;border:1px solid #d7e2ec;border-radius:14px;background:#fff;color:#203040"><p style="font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin:0 0 6px;color:#35617e">Latest article · 19 December 2026 · Career Development</p><h2 style="font-size:1.35rem;line-height:1.3;margin:0 0 8px">A Weekly Accounting Career Review: Match Job Requirements to Evidence You Can Show</h2><p style="margin:0 0 12px">A 30-minute routine to shortlist suitable roles, map requirements to evidence and choose one practical skill gap.</p><a style="font-weight:700;color:#155da0" href="./accounting-career-weekly-skill-evidence-review-2026-12-19.html">Read the practical guide →</a><p style="margin:10px 0 0;font-size:.9rem;color:#526578">Editorial promise: Actionable job-search and workplace guidance to help candidates make informed career decisions.</p></section>
 <section aria-label="Latest practical article" style="max-width:1000px;margin:24px auto;padding:18px 22px;border:1px solid #d7e2ec;border-radius:14px;background:#fff;color:#203040"><p style="font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin:0 0 6px;color:#35617e">Latest article · 20 December 2026 · Job Search</p><h2 style="font-size:1.35rem;line-height:1.3;margin:0 0 8px">Build a Job Description Evidence Matrix Before You Apply</h2><p style="margin:0 0 12px">Turn a job description into a focused application plan by matching each requirement to proof, gaps and one next action.</p><a style="font-weight:700;color:#155da0" href="./blog-job-description-evidence-matrix-2026-12-20.html">Read the practical guide →</a><p style="margin:10px 0 0;font-size:.9rem;color:#526578">Editorial promise: Actionable job-search and workplace guidance to reduce uncertainty and improve career decisions.</p></section><section aria-label="Latest article 21 December 2026" style="max-width:1000px;margin:24px auto;padding:18px 22px;border:1px solid #d7e2ec;border-radius:14px;background:#fff;color:#203040"><p style="font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin:0 0 6px;color:#35617e">Latest article · 21 December 2026 · Interview Preparation</p><h2 style="font-size:1.35rem;line-height:1.3;margin:0 0 8px">Explain a Bank Reconciliation Difference in an Accounting Interview</h2><p style="margin:0 0 12px">A clear answer framework for describing an unmatched bank item, investigation steps, evidence and closure without exaggerating your role.</p><a style="font-weight:700;color:#155da0" href="./blog-accounting-interview-example-bank-reconciliation-2026-12-21.html">Read the practical guide →</a><p style="margin:10px 0 0;font-size:.9rem;color:#526578">Editorial promise: Actionable job-search and workplace guidance.</p></section><section aria-label="Latest article 22 December 2026" style="max-width:1000px;margin:24px auto;padding:18px 22px;border:1px solid #d7e2ec;border-radius:14px;background:#fff;color:#203040"><p style="font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin:0 0 6px;color:#35617e">Latest article · 22 December 2026 · Job Search</p><h2 style="font-size:1.35rem;line-height:1.3;margin:0 0 8px">How to Verify a Job Offer Before You Accept It</h2><p style="margin:0 0 12px">Use a step-by-step checklist to verify the employer, recruiter, job description, written offer, pay structure and joining instructions before accepting.</p><a style="font-weight:700;color:#155da0" href="./blog-verify-job-offer-employer-checklist-2026-12-22.html">Read the practical guide →</a><p style="margin:10px 0 0;font-size:.9rem;color:#526578">Editorial promise: Actionable job-search and workplace guidance.</p></section><section class="daily-article-highlight" style="max-width:1000px;margin:24px auto;padding:18px;border:1px solid #dbe4ee;border-radius:14px"><p>Interview Preparation · Latest article · 24 December 2026</p><h2><a href="./blog-accounting-month-end-close-interview-evidence-checklist-2026-12-24.html">How to Explain Month-End Close in an Accounting Interview</a></h2><p>A structured answer framework with a fictional close example, evidence checklist and honest ways to describe your contribution.</p><a href="./blog-accounting-month-end-close-interview-evidence-checklist-2026-12-24.html">Read the practical guide →</a></section><section aria-label="Latest article" style="max-width:1000px;margin:28px auto;padding:20px 22px;border:1px solid #dce5ef;border-radius:14px;background:#f7fafc;color:#172b4d;font:16px/1.6 system-ui"><p style="margin:0 0 6px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#52677b">Latest article · 26 December 2026</p><h2 style="margin:0 0 8px;font-size:22px;line-height:1.3"><a style="color:#1459a6" href="blog-accounting-reconciliation-exception-interview-answer-2026-12-26.html">How to Explain an Accounting Reconciliation Exception in an Interview</a></h2><p style="margin:0 0 10px;color:#52677b">A clear answer framework for validating records, investigating differences and explaining your contribution honestly.</p><a style="font-weight:750;color:#1459a6" href="blog-accounting-reconciliation-exception-interview-answer-2026-12-26.html">Read the article →</a></section><section aria-label="Latest article 27 December 2026" style="max-width:1000px;margin:28px auto;padding:20px 22px;border:1px solid #dce5ef;border-radius:14px;background:#f7fafc;color:#172b4d;font:16px/1.6 system-ui"><p style="margin:0 0 6px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#52677b">Latest article · 27 December 2026</p><h2 style="margin:0 0 8px;font-size:22px;line-height:1.3"><a style="color:#1459a6" href="blog-accounting-job-offer-comparison-checklist-2026-12-27.html">How to Compare Two Accounting Job Offers: A Practical Decision Checklist</a></h2><p style="margin:0 0 10px;color:#52677b">Compare fixed pay, variable pay, role scope, work mode, commute, notice period and growth before accepting an accounting offer.</p><a style="font-weight:750;color:#1459a6" href="blog-accounting-job-offer-comparison-checklist-2026-12-27.html">Read the article →</a></section><section aria-label="Latest article 29 December 2026" style="max-width:1000px;margin:28px auto;padding:20px 22px;border:1px solid #dce5ef;border-radius:14px;background:#f7fafc;color:#172b4d;font:16px/1.6 system-ui"><p style="margin:0 0 6px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#52677b">Interview Preparation · Latest article · 29 December 2026</p><h2 style="margin:0 0 8px;font-size:22px;line-height:1.3"><a style="color:#1459a6" href="blog-accounting-interview-exception-evidence-log-2026-12-29.html">How to Prepare an Accounting Interview Example Using an Exception Log</a></h2><p style="margin:0 0 10px;color:#52677b">Turn a reconciliation or closing issue into a clear interview answer without overstating ownership or sharing confidential data.</p><p style="margin:0 0 10px;color:#52677b"><strong>Editorial promise:</strong> Actionable job-search and workplace guidance, including interview preparation, application decisions and practical skill evidence.</p><a style="font-weight:750;color:#1459a6" href="blog-accounting-interview-exception-evidence-log-2026-12-29.html">Read the article →</a> · <a href="blogs.html">All articles</a></section><section aria-label="Latest article 29 December 2026" style="max-width:1000px;margin:28px auto;padding:20px;border:1px solid #dce5ef;border-radius:14px;background:#f7fafc;color:#172b4d;font:16px/1.6 system-ui"><p>Interview Preparation · Latest article · 29 December 2026</p><h2><a href="blog-accounting-interview-exception-evidence-log-2026-12-29.html">How to Prepare an Accounting Interview Example Using an Exception Log</a></h2><p>Turn a reconciliation or closing issue into a clear interview answer without overstating ownership or sharing confidential data.</p><p><strong>Editorial promise:</strong> Actionable job-search and workplace guidance, including interview preparation, application decisions and practical skill evidence.</p><a href="blog-accounting-interview-exception-evidence-log-2026-12-29.html">Read the article →</a> · <a href="blogs.html">All articles</a></section><section aria-label="Latest practical guide" style="padding:22px 0;margin:18px auto;max-width:1080px"><div style="border:1px solid #d7e0e8;border-radius:14px;padding:20px;background:#fff"><p style="margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase">Job Search Workflow · 30 December 2026</p><h2 style="margin:0 0 8px;font-size:22px"><a href="blog-accounting-job-application-tracker-follow-up-2026-12-30.html">Build an Accounting Job Application Tracker That Prevents Missed Follow-Ups</a></h2><p style="margin:0 0 12px">Track applications, interview stages, recruiter follow-ups and next actions in one practical spreadsheet.</p><a href="blog-accounting-job-application-tracker-follow-up-2026-12-30.html" style="font-weight:700">Read the latest guide →</a></div></section><section aria-label="Latest article 31 December 2026" style="max-width:1040px;margin:26px auto;padding:20px;border:1px solid #d9e2ea;border-radius:14px;background:#fff;color:#203040"><p style="margin:0 0 6px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase">Job Search · Latest article · 31 December 2026</p><h2 style="margin:0 0 8px;font-size:22px"><a href="blog-accounting-job-offer-letter-ctc-take-home-checklist-2026-12-31.html">How to Review an Accounting Job Offer: CTC, Take-Home and Role Clarity</a></h2><p style="margin:0 0 10px">Compare fixed pay, variable pay, benefits and actual role expectations before accepting.</p><a href="blog-accounting-job-offer-letter-ctc-take-home-checklist-2026-12-31.html">Read the latest guide →</a> · <a href="blogs.html">All articles</a></section>
-<!-- New Year 2027 countdown and site-specific greeting -->
-<style>
-#ny27-countdown{position:relative;z-index:10000;display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 14px;background:#244a83;color:#fff;font:600 14px/1.4 system-ui,sans-serif;text-align:center}
-#ny27-countdown strong{font-weight:850;letter-spacing:.02em}
-#ny27-countdown .ny27-clock{font-variant-numeric:tabular-nums;white-space:nowrap}
-#ny27-overlay{position:fixed;inset:0;z-index:10001;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(10,18,28,.68)}
-#ny27-overlay.ny27-open{display:flex}
-#ny27-card{position:relative;width:min(480px,100%);padding:30px 24px;border-radius:22px;background:#fff;color:#182536;text-align:center;box-shadow:0 22px 70px rgba(0,0,0,.28);font-family:system-ui,sans-serif}
-#ny27-card .ny27-kicker{margin:0 0 8px;color:#244a83;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
-#ny27-card h2{margin:0 0 10px;font-size:clamp(30px,7vw,42px);line-height:1.1}
-#ny27-card p{margin:0 auto 18px;max-width:390px;line-height:1.65;color:#465365}
-#ny27-card .ny27-tag{font-weight:700;color:#244a83}
-#ny27-close{border:0;border-radius:999px;padding:11px 22px;background:#244a83;color:#fff;font-weight:750;cursor:pointer}
-@media(prefers-reduced-motion:no-preference){#ny27-card{animation:ny27-pop .35s ease-out}@keyframes ny27-pop{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}}
-</style>
-<div id="ny27-countdown" role="status" aria-live="polite">
- <strong>🎉 Happy New Year 2027</strong>
- <span id="ny27-message">New Year countdown</span>
- <span class="ny27-clock" id="ny27-clock">Loading…</span>
-</div>
-<div id="ny27-overlay" role="dialog" aria-modal="true" aria-labelledby="ny27-title">
- <div id="ny27-card">
-  <p class="ny27-kicker">DigiCareer wishes you</p>
-  <h2 id="ny27-title">Happy New Year 2027! 🎉</h2>
-  <p class="ny27-tag">New year. New skills. New career opportunities.</p>
-  <p>May 2027 bring meaningful opportunities, stronger skills and progress towards the career you want.</p>
-  <button id="ny27-close" type="button">Thank you</button>
- </div>
-</div>
-<script>
-(function(){
- const target=Date.parse('2027-01-01T00:00:00+05:30');
- const popupStart=Date.parse('2027-01-01T08:00:00+05:30');
- const popupEnd=Date.parse('2027-01-02T00:00:00+05:30');
- const clock=document.getElementById('ny27-clock'),message=document.getElementById('ny27-message'),overlay=document.getElementById('ny27-overlay'),close=document.getElementById('ny27-close');
- if(!clock||!message||!overlay||!close)return;
- const storageKey='ny27_popup_seen_digicareer_20270101';
- function tick(){
-  const now=Date.now(),diff=target-now;
-  if(diff>0){
-   const d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000),sec=Math.floor(diff%60000/1000);
-   message.textContent='The new year begins in';
-   clock.textContent=d+'d '+String(h).padStart(2,'0')+'h '+String(m).padStart(2,'0')+'m '+String(sec).padStart(2,'0')+'s';
-  }else{message.textContent='Wishing you a bright and successful year!';clock.textContent='2027 is here ✨';}
-  if(now>=popupStart&&now<popupEnd){let seen=false;try{seen=localStorage.getItem(storageKey)==='1'}catch(e){}if(!seen)overlay.classList.add('ny27-open');}
- }
- function dismiss(){overlay.classList.remove('ny27-open');try{localStorage.setItem(storageKey,'1')}catch(e){}}
- close.addEventListener('click',dismiss);
- overlay.addEventListener('click',e=>{if(e.target===overlay)dismiss()});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('ny27-open'))dismiss()});
- tick();setInterval(tick,1000);
-})();
-</script>
-
 </body></html>
